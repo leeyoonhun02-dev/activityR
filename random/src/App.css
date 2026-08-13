@@ -1,0 +1,376 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6fb;
+  color: #273142;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 50px 20px;
+}
+
+.form-container {
+  max-width: 950px;
+  margin: 0 auto;
+  background: #f7f8ff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  margin: 0 0 5px;
+  font-size: 28px;
+}
+
+.page-header p {
+  margin: 0;
+  color: #687386;
+}
+
+/* Progress */
+
+.progress-wrapper {
+  margin-bottom: 40px;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.progress-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  color: #9aa3b2;
+  font-size: 13px;
+}
+
+.progress-step::before {
+  content: "";
+  position: absolute;
+  height: 3px;
+  background: #dce1eb;
+  left: -50%;
+  right: 50%;
+  top: 17px;
+  z-index: 0;
+}
+
+.progress-step:first-child::before {
+  display: none;
+}
+
+.progress-step.active::before {
+  background: #4d6fff;
+}
+
+.step-circle {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #dce1eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.progress-step.active .step-circle {
+  background: #4d6fff;
+}
+
+.progress-step.active {
+  color: #273142;
+}
+
+.step-counter {
+  margin-top: 15px;
+  text-align: center;
+  color: #687386;
+}
+
+/* Forms */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #d7dce5;
+  border-radius: 6px;
+  padding: 12px 14px;
+  outline: none;
+  background: white;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #4d6fff;
+  box-shadow: 0 0 0 3px rgba(77, 111, 255, 0.1);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Medical questions */
+
+.question-card {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e1e5ee;
+}
+
+.question-title {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.radio-row {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 15px;
+}
+
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.radio-row input {
+  width: auto;
+}
+
+.hidden-question {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e6e9ef;
+}
+
+.hidden-question label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Family */
+
+.family-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.family-card {
+  background: white;
+  border: 1px solid #e1e5ee;
+  border-left: 4px solid #4d6fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.family-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.family-card-header h3 {
+  margin: 0;
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.family-grid {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 15px;
+}
+
+.add-button {
+  margin-top: 20px;
+  border: none;
+  padding: 11px 18px;
+  background: #5f6b7a;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: #495463;
+}
+
+.delete-button {
+  border: none;
+  background: #dc3545;
+  color: white;
+  padding: 8px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #ba2937;
+}
+
+/* Buttons */
+
+.button-row {
+  margin-top: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.button-row.end {
+  justify-content: flex-end;
+}
+
+.primary-button,
+.secondary-button {
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.primary-button {
+  background: #4d6fff;
+  color: white;
+}
+
+.primary-button:hover {
+  background: #3e5de0;
+}
+
+.secondary-button {
+  background: #e3e7ee;
+  color: #273142;
+}
+
+.secondary-button:hover {
+  background: #d4d9e2;
+}
+
+/* Confirmation */
+
+.confirmation-page {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: #2eae68;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 45px;
+  font-weight: bold;
+}
+
+.confirmation-page h1 {
+  margin-bottom: 15px;
+}
+
+.confirmation-page p {
+  max-width: 550px;
+  margin: auto;
+  color: #687386;
+  line-height: 1.7;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .app {
+    padding: 20px 10px;
+  }
+
+  .form-container {
+    padding: 25px 18px;
+  }
+
+  .form-grid,
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .progress-step span {
+    font-size: 11px;
+  }
+
+  .button-row {
+    gap: 10px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    flex: 1;
+  }
+}
